@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">SkillOS</title>
+  <desc id="desc">Reusable workflows for AI agents. Three modular instruction cards form a stack.</desc>
+  <rect width="1200" height="320" rx="20" fill="#111D20"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="88" y="179" font-size="128" font-weight="700" letter-spacing="-3" fill="#F5FAF8">Skill<tspan fill="#91E8CA">OS</tspan></text>
+    <text x="93" y="238" font-size="36" letter-spacing="-.65" fill="#CFDEDB">Reusable workflows for AI agents</text>
+  </g>
+  <defs>
+    <path id="face" d="M-139 -7  -15 -66 Q0 -73 15 -66 L139 -7 Q154 0 139 7 L15 66 Q0 73 -15 66 L-139 7 Q-154 0 -139 -7Z"/>
+    <path id="edge" d="M-146.5 0V11 Q-146.5 15 -139 18 L-15 77 Q0 84 15 77 L139 18 Q146.5 15 146.5 11 V0 L0 60Z"/>
+  </defs>
+  <g transform="translate(946 155)">
+    <g transform="translate(0 46)">
+      <use xlink:href="#edge" fill="#27554E"/>
+      <use xlink:href="#face" fill="#1E403E" stroke="#589C90" stroke-width="2.5"/>
+    </g>
+    <use xlink:href="#edge" fill="#377F6D"/>
+    <use xlink:href="#face" fill="#295B54" stroke="#71C9AD" stroke-width="2.5"/>
+    <g transform="translate(0 -46)">
+      <use xlink:href="#edge" fill="#50AE92"/>
+      <use xlink:href="#face" fill="#91E8CA" stroke="#BCF6E0" stroke-width="2.5"/>
+      <g transform="matrix(1 .475 -1 .475 0 0)" fill="#17453F">
+        <circle cx="-42" cy="-28" r="7"/>
+        <circle cx="-42" cy="0" r="7"/>
+        <circle cx="-42" cy="28" r="7"/>
+        <rect x="-23" y="-33" width="71" height="10" rx="5"/>
+        <rect x="-23" y="-5" width="50" height="10" rx="5"/>
+        <rect x="-23" y="23" width="64" height="10" rx="5"/>
+      </g>
+    </g>
+  </g>
+</svg>
