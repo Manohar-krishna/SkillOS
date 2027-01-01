@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/banner.svg" alt="SkillOS — three stacked cards representing reusable instructions for AI agents" width="100%">
+</p>
+
 <h1 align="center">SkillOS</h1>
 
 <p align="center">
@@ -19,249 +23,98 @@
   </a>
 </p>
 
-
 ---
 
-## What Is SkillOS?
+## Getting Started
 
-SkillOS is an open, composable framework for capturing reusable **skills** — structured units of knowledge, workflows, and capabilities — that can be mixed, matched, and shared across projects, teams, and AI agents.
+### Choose a skill
 
-Think of it as an **operating system for expertise**: instead of scattering tribal knowledge across wikis, READMEs, and Slack threads, SkillOS gives every skill a consistent shape so humans _and_ machines can discover, invoke, and extend them.
+Open any of these files in your browser. To use a skill with an AI agent, attach the file or paste its contents into the conversation, then add your request.
 
-### Why SkillOS?
+- **[Applied Mathematical Thinking](./skills/Mathematics/applied_mathematical_thinking.md)** — Build a model from measurements and constraints, then test its predictions.
+- **[Python Review and Debugging](./.codex/skills/python-review-debug.md)** — Trace a failing test or unexpected result to its cause and verify the fix.
+- **[Research Synthesizer](./skills/research_synthesizer.md)** — Separate a paper’s evidence from its assumptions and explain the main idea with a working example.
+- **[GitReadme](./skills/gitreadme/skill.md)** — Write a README and check its setup instructions, examples, and links against the repository.
 
-| Problem | SkillOS Solution |
-|---|---|
-| Knowledge is scattered across docs, wikis, and people's heads | Every skill lives in a structured, discoverable directory |
-| Workflows are reinvented from scratch each time | Composable skills can be chained into pipelines |
-| AI agents lack domain-specific context | Skills provide rich, structured context agents can consume |
-| Onboarding new team members takes weeks | Skills encode "how we do things here" as living documents |
-| Best practices drift and become outdated | Skills are versioned, reviewable, and community-maintained |
+### Get a local copy
 
----
-
-## Skill Categories
-
-### 🖥️ Programming
-
-Skills for writing, reviewing, testing, and shipping production-quality code.
-
-| Skill | Description |
-|---|---|
-| `code-review` | Conduct thorough, actionable code reviews |
-| `debugging` | Systematic bug diagnosis with binary search & mutation testing |
-| `refactoring` | Safe, incremental refactoring strategies |
-| `tdd` | Test-driven development workflows |
-| `architecture` | Design & evolve codebase architecture |
-
-### 🤖 AI
-
-Skills for building, evaluating, and deploying AI systems.
-
-| Skill | Description |
-|---|---|
-| `prompt-engineering` | Craft effective prompts for LLMs |
-| `agent-design` | Design autonomous agent architectures |
-| `model-evaluation` | Benchmark & compare model performance |
-| `rag-patterns` | Retrieval-augmented generation patterns |
-
-### 🧠 Problem-Solving
-
-Structured frameworks for thinking clearly and making decisions.
-
-| Skill | Description |
-|---|---|
-| `root-cause-analysis` | Find the real cause, not just symptoms |
-| `decision-frameworks` | Structured approaches to tough choices |
-| `research` | Deep-dive research with source validation |
-| `brainstorming` | Divergent thinking & idea generation |
-
-### 🕹️ Agents
-
-Capabilities for building and orchestrating intelligent agents.
-
-| Skill | Description |
-|---|---|
-| `planning` | Multi-step task decomposition & planning |
-| `tool-use` | Teach agents to select & use tools effectively |
-| `memory-management` | Context windows, retrieval, and long-term memory |
-| `multi-agent-coordination` | Orchestrate multiple agents on shared tasks |
-
-### 🔄 Workflows
-
-End-to-end workflows that compose multiple skills.
-
-| Skill | Description |
-|---|---|
-| `spec-to-code` | From specification → implementation → tests |
-| `triage` | Issue intake, labeling, and prioritization |
-| `retrospective` | Learn from what went well and what didn't |
-
----
-
-## Installation
-
-### Quick Install (30 seconds)
-
-Clone the repo and symlink skills into your project's `.agents/skills/` directory:
+With Git installed, run these commands from the directory where you want to keep SkillOS. The last command lists the skills, including the Python guide in `.codex/skills/`.
 
 ```bash
 git clone https://github.com/Manohar-krishna/SkillOS.git
-./scripts/install-skills.sh --target /path/to/your/project
+cd SkillOS
+git ls-files -- 'skills/*.md' '.codex/skills/*.md'
 ```
 
-### Manual Install
-
-Copy individual skill directories into your project:
-
-```bash
-# Copy a single skill
-cp -r skills/programming/tdd /path/to/your/project/.agents/skills/
-
-# Copy an entire category
-cp -r skills/ai /path/to/your/project/.agents/skills/
-```
-
-### Agent-Specific Setup
-
-<details>
-<summary><strong>Claude Code</strong></summary>
-
-Place skills in your project's `.agents/skills/` directory. Claude will automatically discover and use `SKILL.md` files.
-
-```bash
-cp -r skills/ /path/to/your/project/.agents/skills/
-```
-
-</details>
-
-<details>
-<summary><strong>GitHub Copilot</strong></summary>
-
-Add skills to your `.github/copilot-instructions/` or reference them from your workspace settings:
-
-```bash
-cp -r skills/ /path/to/your/project/.github/copilot-skills/
-```
-
-</details>
-
-<details>
-<summary><strong>Gemini CLI / Antigravity</strong></summary>
-
-Install skills into your global or workspace config:
-
-```bash
-cp -r skills/ ~/.gemini/config/skills/
-# or workspace-level:
-cp -r skills/ /path/to/your/project/.agents/skills/
-```
-
-</details>
-
-<details>
-<summary><strong>Any Other Agent</strong></summary>
-
-SkillOS skills are plain markdown — they work with any agent that reads structured files. Point your agent's context configuration at the `skills/` directory.
-
-</details>
+**Setup verification:** On macOS with Git 2.50.1, these commands cloned the repository and listed all four skills.
 
 ---
 
-## Usage
+## Usage Examples
 
-### Invoke a Skill
+### Estimate when a queue will clear
 
-In your AI agent (Claude, Copilot, Gemini, etc.), reference a skill by name:
+Start with **Applied Mathematical Thinking** and ask how staffing affects the wait.
 
-```
-/code-review          # Run the code review skill
-/tdd                  # Start a TDD workflow
-/research <topic>     # Deep-dive research on a topic
-/debug                # Systematic bug diagnosis
-```
+> A queue starts with 120 jobs. Eight new jobs arrive each minute. Three workers each finish four jobs per minute. Assume steady rates. When will the queue empty? What changes if only two workers are available?
 
-### Compose Skills into Pipelines
+Three workers finish 12 jobs per minute. After accounting for arrivals, the queue shrinks by 4 jobs per minute and empties in **30 minutes**. Two workers only keep pace with arrivals, so the backlog stays at 120.
 
-Chain skills together for end-to-end workflows:
+### Check the Python implementation
 
-```
-/research "auth patterns" → /architecture → /tdd → /code-review → /pr
-```
+Use the estimate as a test case for **Python Review and Debugging**.
 
-### Browse Available Skills
+> This function says the queue will clear in 10 minutes. I expected 30. Explain why, suggest a minimal fix, and test both staffing levels. Return `None` if the queue cannot empty.
 
-```bash
-./scripts/list-skills.sh
+```python
+def minutes_to_clear(
+    backlog, arrivals, workers, rate
+):
+    return backlog / (workers * rate)
+
+minutes_to_clear(120, 8, 3, 4)
 ```
 
-Output:
+The function ignores incoming jobs. For a nonempty queue, divide the backlog by `workers * rate - arrivals` only when that rate is positive. The corrected function should pass both checks.
 
-```
-📂 programming/
-   ├── code-review       Conduct thorough, actionable code reviews
-   ├── debugging         Systematic bug diagnosis
-   ├── refactoring       Safe, incremental refactoring strategies
-   ├── tdd               Test-driven development workflows
-   └── architecture      Design & evolve codebase architecture
-📂 ai/
-   ├── prompt-engineering   Craft effective prompts for LLMs
-   ├── agent-design         Design autonomous agent architectures
-   ...
+```python
+assert minutes_to_clear(120, 8, 3, 4) == 30
+assert minutes_to_clear(120, 8, 2, 4) is None
 ```
 
 ---
 
-## Creating a New Skill
+## Configuration
 
-1. **Start from the template:**
+SkillOS requires no packages, environment variables, or API keys. Each skill starts with a `name` and `description` that tell you when to use it.
+
+For automatic skill discovery, follow your agent’s directory and filename conventions. The paths in this repository work for manual use.
+
+**GitReadme** references a template, a banner generator, and a validator. This repository includes only the instructions for that skill.
+
+---
+
+## Contributing and License
+
+### Contributing
+
+Pull requests are welcome for new skills, improvements to existing skills, and documentation fixes.
+
+1. Fork the repository, clone your fork, and create a branch with `git checkout -b skill/my-new-skill`.
+2. Keep each skill focused on one task. Include a `name`, a `description`, clear steps, and an example a reviewer can try.
+3. Try the example and one edge case. Stage your changes, then check for whitespace errors and review the patch from the repository root.
 
    ```bash
-   cp -r templates/SKILL.template.md skills/<category>/<skill-name>/SKILL.md
+   git diff --cached --check
+   git diff --cached
    ```
 
-2. **Fill in the frontmatter** (name, category, description, tags).
-
-3. **Write the skill body** — purpose, process, checklist, anti-patterns, examples.
-
-4. **Add optional assets** — scripts, examples, agent configs.
-
-5. **Validate your skill:**
-
-   ```bash
-   ./scripts/validate-skills.sh
-   ```
-
-### Skill Writing Guidelines
-
-- **Be specific**: Vague instructions produce vague results. Spell out exact steps.
-- **Include anti-patterns**: What _not_ to do is as valuable as what to do.
-- **Add real examples**: Concrete before/after examples beat abstract advice.
-- **Keep skills atomic**: One skill = one well-defined capability. Compose for complexity.
-- **Version your skills**: Use semantic versioning in the frontmatter.
+4. Open a pull request explaining what changed and why. Include the input and expected result. For the queue example, show what happens with two workers instead of three.
 
 ---
 
-## Contributing
+### License
 
-Contributions are welcome! Whether it's a new skill, a refinement to an existing one, or a fix to the docs — every improvement helps.
+SkillOS uses the [MIT License](https://opensource.org/license/mit). You may use, modify, distribute, and sell the material. Keep the copyright and permission notices with every copy or substantial portion you share.
 
-### How to Contribute
-
-1. **Fork** the repo
-2. **Create a branch**: `git checkout -b skill/my-new-skill`
-3. **Add or modify** skills following the [writing guidelines](#skill-writing-guidelines)
-4. **Validate**: `./scripts/validate-skills.sh`
-5. **Submit a PR** with a clear description of what the skill does and why it's useful
-
----
-
-## License
-
-[MIT](LICENSE) — use these skills freely. Attribution appreciated but not required.
-
----
-
-<p align="center">
-  <sub>Built with ❤️ for engineers who believe knowledge should be modular, composable, and open.</sub>
-</p>
+The authors and copyright holders provide the material as is, without warranty, and disclaim liability for claims or damages arising from its use.
